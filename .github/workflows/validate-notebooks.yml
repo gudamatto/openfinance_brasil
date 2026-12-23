@@ -1,0 +1,35 @@
+name: Validate notebooks and sample data
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Validate notebook and JSON samples
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          files = list(Path("databricks").glob("*.ipynb"))
+          files += list(Path("landing").rglob("*.json"))
+          if not files:
+              raise SystemExit("No notebooks or JSON samples found")
+          for path in files:
+              with path.open(encoding="utf-8") as stream:
+                  json.load(stream)
+              print(f"valid: {path}")
+          PY

@@ -9,17 +9,17 @@
     "procurators": [
       {
         "type": "PROCURADOR",
-        "cpfNumber": "73677831148",
-        "civilName": "Elza Milena Stefany Teixeira",
-        "socialName": "Carlos"
+        "cpfNumber": "00000000000",
+        "civilName": "Pessoa Exemplo",
+        "socialName": "Pessoa Exemplo"
       }
     ],
     "accounts": [
       {
-        "compeCode": "001",
-        "branchCode": "6272",
-        "number": "24550245",
-        "checkDigit": "4",
+        "compeCode": "000",
+        "branchCode": "0000",
+        "number": "00000000",
+        "checkDigit": "0",
         "type": "CONTA_DEPOSITO_A_VISTA",
         "subtype": "INDIVIDUAL"
       }
